@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Firefox (User)
+  Scope:       User-level (HKCU + user profile folders)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    Firefox 60+ (all current ESR and Rapid Release channels)
+  Notes:       LocalAppData cache is excluded — it regenerates on start.
+               MSIX (Store) version uses a different path; see comment below.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Firefox-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKCU\Software\Mozilla\Firefox</RegKey>
+    <RegKey>HKCU\Software\Mozilla\Mozilla Firefox</RegKey>
+  </Registry>
+  <Files>
+    <!-- Profile data: bookmarks, passwords, cookies, extensions, prefs.js, cert9.db -->
+    <Folder>%APPDATA%\Mozilla\Firefox</Folder>
+    <!-- MSIX (Microsoft Store) variant — uncomment if applicable:
+    <Folder>%LOCALAPPDATA%\Packages\Mozilla.Firefox_*\LocalCache\Roaming\Mozilla\Firefox</Folder>
+    -->
+  </Files>
+</AppDefinition>

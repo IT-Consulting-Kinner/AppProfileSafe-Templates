@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: KeePass 2.x (User)
+  Scope:       User-level (AppData only)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    KeePass 2.40+ (all current 2.x versions)
+  Category:    Optional / Security Tools
+  Notes:       Only captures the application configuration (UI settings,
+               plugin config, recent file list). The actual password
+               database (.kdbx) is NOT included — it is user-managed
+               and typically stored on a network share, OneDrive, etc.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="KeePass-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <!-- KeePass uses file-based config by default, not registry -->
+  </Registry>
+  <Files>
+    <File>%APPDATA%\KeePass\KeePass.config.xml</File>
+  </Files>
+</AppDefinition>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:appprofilesafe:app:v1"
+           xmlns="urn:appprofilesafe:app:v1"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <xs:element name="AppDefinition" type="AppDefinitionType"/>
+
+  <xs:complexType name="AppDefinitionType">
+    <xs:sequence>
+      <xs:element name="Registry" type="AppRegistryType" minOccurs="0"/>
+      <xs:element name="Files" type="AppFilesType" minOccurs="0"/>
+      <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="EntryName" type="xs:string" use="optional"/>
+    <xs:attribute name="SchemaVersion" type="xs:string" use="optional"/>
+    <xs:anyAttribute namespace="##other" processContents="lax"/>
+  </xs:complexType>
+
+  <xs:complexType name="AppRegistryType">
+    <xs:sequence>
+      <xs:element name="RegKey" type="RegistryPathType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="RegValue" type="RegistryPathType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AppFilesType">
+    <xs:sequence>
+      <xs:element name="Folder" type="FileSystemPathType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="File" type="FileSystemPathType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="RegistryPathType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FileSystemPathType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

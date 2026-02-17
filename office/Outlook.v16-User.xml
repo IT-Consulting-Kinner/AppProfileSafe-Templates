@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Microsoft Outlook (User)
+  Scope:       User-level (HKCU + AppData)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    Outlook 2016 / 2019 / 2021 / Microsoft 365 (all use registry path 16.0)
+  Notes:       PST and OST files are deliberately excluded — they are too large,
+               machine-specific (OST), and typically stored on network shares (PST).
+               Import AFTER Outlook has completed its first-run setup on the target.
+               For Office 2013 (registry path 15.0), use Outlook.v15-User.xml.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Outlook.v16-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKCU\Software\Microsoft\Office\16.0\Outlook\Profiles</RegKey>
+    <RegKey>HKCU\Software\Microsoft\Office\16.0\Outlook\Preferences</RegKey>
+    <RegKey>HKCU\Software\Microsoft\Office\16.0\Outlook\Setup</RegKey>
+    <RegKey>HKCU\Software\Microsoft\Office\16.0\Outlook\Search</RegKey>
+    <RegKey>HKCU\Software\Microsoft\Office\16.0\Outlook\Security</RegKey>
+    <RegValue>HKCU\Software\Microsoft\Office\16.0\Outlook\DefaultProfile</RegValue>
+  </Registry>
+  <Files>
+    <Folder>%APPDATA%\Microsoft\Signatures</Folder>
+    <Folder>%LOCALAPPDATA%\Microsoft\Outlook\RoamCache</Folder>
+    <File>%APPDATA%\Microsoft\Outlook\Outlook.xml</File>
+  </Files>
+</AppDefinition>

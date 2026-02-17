@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Notepad++ (User)
+  Scope:       User-level (AppData only — no registry)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    Notepad++ 7.x+ / 8.x (all current versions)
+  Category:    Optional / Developer Tools
+  Notes:       Captures themes, language definitions, shortcuts, session,
+               plugin configuration, and user-defined languages.
+               If installed with "Don't use %APPDATA%" option, settings are
+               stored next to the executable — use a Machine definition instead.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="NotepadPlusPlus-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <!-- Notepad++ does not use registry in standard installation -->
+  </Registry>
+  <Files>
+    <Folder>%APPDATA%\Notepad++</Folder>
+  </Files>
+</AppDefinition>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Microsoft Office 2013 (User) — Word, Excel, PowerPoint
+  Scope:       User-level (HKCU + AppData)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    Office 2013 only (registry path 15.0)
+  Notes:       Same structure as v16 but with 15.0 registry paths.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Office.v15-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKCU\Software\Microsoft\Office\15.0\Common</RegKey>
+    <RegKey>HKCU\Software\Microsoft\Office\15.0\Word</RegKey>
+    <RegKey>HKCU\Software\Microsoft\Office\15.0\Excel</RegKey>
+    <RegKey>HKCU\Software\Microsoft\Office\15.0\PowerPoint</RegKey>
+    <RegKey>HKCU\Software\Microsoft\Office\15.0\OneNote</RegKey>
+  </Registry>
+  <Files>
+    <Folder>%APPDATA%\Microsoft\Templates</Folder>
+    <Folder>%APPDATA%\Microsoft\UProof</Folder>
+    <Folder>%APPDATA%\Microsoft\Office</Folder>
+    <File>%LOCALAPPDATA%\Microsoft\Office\Word.officeUI</File>
+    <File>%LOCALAPPDATA%\Microsoft\Office\Excel.officeUI</File>
+    <File>%LOCALAPPDATA%\Microsoft\Office\PowerPoint.officeUI</File>
+  </Files>
+</AppDefinition>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: SAP GUI for Windows (User)
+  Scope:       User-level (HKCU + AppData)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    SAP GUI 7.60+ / 8.00 (SAP GUI for Windows)
+  Notes:       Captures connection list (landscape), user layout,
+               favorites, scripting settings, and shortcut preferences.
+               SAP GUI stores most user state in both registry and files;
+               both are needed for a complete restore.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="SAPGUI-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKCU\Software\SAP\SAPLogon</RegKey>
+    <RegKey>HKCU\Software\SAP\SAPShortcut</RegKey>
+    <RegKey>HKCU\Software\SAP\General</RegKey>
+    <RegKey>HKCU\Software\SAP\SAPGUI Front</RegKey>
+  </Registry>
+  <Files>
+    <Folder>%APPDATA%\SAP\Common</Folder>
+    <Folder>%APPDATA%\SAP\SapGui</Folder>
+  </Files>
+</AppDefinition>

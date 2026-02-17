@@ -1,0 +1,33 @@
+name: Validate Templates
+
+on:
+  push:
+    paths:
+      - '**.xml'
+      - 'schema/**'
+      - 'validate.py'
+  pull_request:
+    paths:
+      - '**.xml'
+      - 'schema/**'
+      - 'validate.py'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    name: XSD Schema Validation
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install lxml
+
+      - name: Validate all templates against XSD
+        run: python validate.py

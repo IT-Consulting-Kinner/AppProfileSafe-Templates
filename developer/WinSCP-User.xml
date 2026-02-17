@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: WinSCP (User)
+  Scope:       User-level (HKCU only — registry mode)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    WinSCP 5.x+ (all current versions)
+  Category:    Optional / Developer Tools
+  Notes:       By default WinSCP stores sessions and settings in the registry.
+               If configured to use an INI file (WinSCP.ini), uncomment the
+               File entry below and remove the RegKey.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="WinSCP-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKCU\Software\Martin Prikryl\WinSCP 2</RegKey>
+  </Registry>
+  <Files>
+    <!-- INI mode — uncomment if WinSCP is configured to use INI file:
+    <File>%APPDATA%\WinSCP.ini</File>
+    -->
+  </Files>
+</AppDefinition>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Firefox (Machine)
+  Scope:       Machine-level (HKLM + ProgramFiles)
+  Context:     Run as SYSTEM or elevated Administrator.
+  Versions:    Firefox 60+ (all current ESR and Rapid Release channels)
+  Notes:       Captures enterprise policies and autoconfig.
+               Only relevant if your org deploys Firefox policies centrally.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Firefox-Machine"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKLM\SOFTWARE\Mozilla\Firefox</RegKey>
+    <RegKey>HKLM\SOFTWARE\Mozilla\Mozilla Firefox</RegKey>
+    <RegKey>HKLM\SOFTWARE\Policies\Mozilla\Firefox</RegKey>
+  </Registry>
+  <Files>
+    <File>%ProgramFiles%\Mozilla Firefox\distribution\policies.json</File>
+    <File>%ProgramFiles%\Mozilla Firefox\defaults\pref\autoconfig.js</File>
+    <File>%ProgramFiles%\Mozilla Firefox\mozilla.cfg</File>
+  </Files>
+</AppDefinition>

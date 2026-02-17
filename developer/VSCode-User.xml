@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Visual Studio Code (User)
+  Scope:       User-level (AppData only — no registry)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    VS Code 1.60+ (all current versions)
+  Category:    Optional / Developer Tools
+  Notes:       Captures settings.json, keybindings.json, snippets, and tasks.
+               Extensions are excluded by default (~500 MB+). Uncomment the
+               Folder entry below to include them.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="VSCode-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <!-- VS Code does not store meaningful settings in the registry -->
+  </Registry>
+  <Files>
+    <Folder>%APPDATA%\Code\User</Folder>
+    <!-- Extensions — large, uncomment only if needed:
+    <Folder>%USERPROFILE%\.vscode\extensions</Folder>
+    -->
+  </Files>
+</AppDefinition>

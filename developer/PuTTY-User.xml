@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: PuTTY (User)
+  Scope:       User-level (HKCU only — no files)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    PuTTY 0.70+ (all current versions)
+  Category:    Optional / Developer Tools
+  Notes:       PuTTY stores everything in the registry: saved sessions,
+               default settings, SSH host key cache, serial line config.
+               No file-based configuration in default installation.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="PuTTY-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKCU\Software\SimonTatham\PuTTY</RegKey>
+  </Registry>
+  <Files>
+    <!-- PuTTY stores all config in registry — no files -->
+  </Files>
+</AppDefinition>

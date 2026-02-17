@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Citrix Workspace App (Machine)
+  Scope:       Machine-level (HKLM + ProgramData)
+  Context:     Run as SYSTEM or elevated Administrator.
+  Versions:    Citrix Workspace App 1912+ / Citrix Receiver 4.x
+  Notes:       Captures machine-wide Citrix config and GPO policies.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="CitrixWorkspace-Machine"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKLM\SOFTWARE\Citrix</RegKey>
+    <RegKey>HKLM\SOFTWARE\WOW6432Node\Citrix</RegKey>
+    <RegKey>HKLM\SOFTWARE\Policies\Citrix</RegKey>
+  </Registry>
+  <Files>
+    <Folder>%ProgramData%\Citrix</Folder>
+  </Files>
+</AppDefinition>

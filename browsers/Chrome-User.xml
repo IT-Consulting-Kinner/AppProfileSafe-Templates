@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Google Chrome (User)
+  Scope:       User-level (HKCU + LocalAppData)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    Chrome 80+ (all current Stable/Beta/Dev channels)
+  Notes:       Only the "Default" profile is captured. For multi-profile setups,
+               add additional Folder entries for "Profile 1", "Profile 2", etc.
+               The "Local State" file in the parent directory contains encryption
+               keys needed to decrypt saved passwords — include it for full restore.
+               Cache subdirectories (Cache, Code Cache, GPUCache) are excluded
+               by targeting "Default" rather than the entire "User Data" folder.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Chrome-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKCU\Software\Google\Chrome</RegKey>
+  </Registry>
+  <Files>
+    <Folder>%LOCALAPPDATA%\Google\Chrome\User Data\Default</Folder>
+    <File>%LOCALAPPDATA%\Google\Chrome\User Data\Local State</File>
+  </Files>
+</AppDefinition>

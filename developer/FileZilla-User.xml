@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: FileZilla (User)
+  Scope:       User-level (AppData only — no registry)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    FileZilla 3.x+ (all current versions)
+  Category:    Optional / Developer Tools
+  Notes:       Captures Site Manager, saved connections, bookmarks,
+               transfer queue, and UI settings.
+               FileZilla does not use the Windows registry.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="FileZilla-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <!-- FileZilla does not use registry -->
+  </Registry>
+  <Files>
+    <Folder>%APPDATA%\FileZilla</Folder>
+  </Files>
+</AppDefinition>

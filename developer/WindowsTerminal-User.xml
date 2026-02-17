@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Windows Terminal (User)
+  Scope:       User-level (LocalAppData only)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    Windows Terminal 1.0+ (Store and pre-installed versions)
+  Category:    Optional / Developer Tools
+  Notes:       Single settings.json file containing profiles, color schemes,
+               key bindings, and default shell configuration.
+               Preview version has a different package name — see comment.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="WindowsTerminal-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <!-- Windows Terminal does not use registry -->
+  </Registry>
+  <Files>
+    <File>%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json</File>
+    <!-- Preview version — uncomment if applicable:
+    <File>%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminalPreview_8wekyb3d8bbwe\LocalState\settings.json</File>
+    -->
+  </Files>
+</AppDefinition>

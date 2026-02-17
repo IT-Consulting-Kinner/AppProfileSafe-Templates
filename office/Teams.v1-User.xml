@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Microsoft Teams Classic (User)
+  Scope:       User-level (HKCU + AppData)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    Classic Teams / Teams 1.x (Electron-based, legacy)
+  Notes:       The full %APPDATA%\Microsoft\Teams folder can be very large (1+ GB)
+               due to cached media. Consider backing up only config files:
+                 desktop-config.json  — window position, theme, general settings
+                 storage.json         — user preferences and state
+               If full restore is needed, include the entire folder.
+               For New Teams (v2), use Teams.v2-User.xml.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Teams.v1-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKCU\Software\Microsoft\Teams</RegKey>
+  </Registry>
+  <Files>
+    <!-- Full folder — large but complete: -->
+    <!-- <Folder>%APPDATA%\Microsoft\Teams</Folder> -->
+    <!-- Lightweight alternative — config files only: -->
+    <File>%APPDATA%\Microsoft\Teams\desktop-config.json</File>
+    <File>%APPDATA%\Microsoft\Teams\storage.json</File>
+  </Files>
+</AppDefinition>

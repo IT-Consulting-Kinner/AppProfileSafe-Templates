@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Microsoft Office (User) — Word, Excel, PowerPoint
+  Scope:       User-level (HKCU + AppData)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    Office 2016 / 2019 / 2021 / Microsoft 365 (all use 16.0)
+  Notes:       Covers shared Office settings (MRU, theme, proofing), plus
+               per-app preferences for Word, Excel, PowerPoint.
+               Outlook has its own template — do not combine.
+               For Office 2013 (15.0), use Office.v15-User.xml.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Office.v16-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKCU\Software\Microsoft\Office\16.0\Common</RegKey>
+    <RegKey>HKCU\Software\Microsoft\Office\16.0\Word</RegKey>
+    <RegKey>HKCU\Software\Microsoft\Office\16.0\Excel</RegKey>
+    <RegKey>HKCU\Software\Microsoft\Office\16.0\PowerPoint</RegKey>
+    <RegKey>HKCU\Software\Microsoft\Office\16.0\OneNote</RegKey>
+  </Registry>
+  <Files>
+    <Folder>%APPDATA%\Microsoft\Templates</Folder>
+    <Folder>%APPDATA%\Microsoft\UProof</Folder>
+    <Folder>%APPDATA%\Microsoft\Office</Folder>
+    <File>%LOCALAPPDATA%\Microsoft\Office\Word.officeUI</File>
+    <File>%LOCALAPPDATA%\Microsoft\Office\Excel.officeUI</File>
+    <File>%LOCALAPPDATA%\Microsoft\Office\PowerPoint.officeUI</File>
+  </Files>
+</AppDefinition>

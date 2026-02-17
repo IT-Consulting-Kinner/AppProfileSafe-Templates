@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Microsoft Edge (User)
+  Scope:       User-level (HKCU + LocalAppData)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    Edge Chromium 80+ (all current channels)
+  Notes:       Structure mirrors Chrome. Only "Default" profile captured.
+               Add "Profile 1" etc. for multi-profile setups.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Edge-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKCU\Software\Microsoft\Edge</RegKey>
+  </Registry>
+  <Files>
+    <Folder>%LOCALAPPDATA%\Microsoft\Edge\User Data\Default</Folder>
+    <File>%LOCALAPPDATA%\Microsoft\Edge\User Data\Local State</File>
+  </Files>
+</AppDefinition>

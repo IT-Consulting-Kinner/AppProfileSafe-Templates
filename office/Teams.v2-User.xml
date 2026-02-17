@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Microsoft Teams "New Teams" (User)
+  Scope:       User-level (HKCU + LocalAppData)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    New Teams / Teams 2.x (MSIX-based, shipped since 2023)
+  Notes:       Import AFTER initial Teams sign-in has completed.
+               Teams regenerates cache files but preserves configuration.
+               For Classic Teams (v1), use Teams.v1-User.xml.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Teams.v2-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKCU\Software\Microsoft\Teams</RegKey>
+  </Registry>
+  <Files>
+    <Folder>%LOCALAPPDATA%\Packages\MSTeams_8wekyb3d8bbwe\LocalCache\Microsoft\MSTeams</Folder>
+  </Files>
+</AppDefinition>

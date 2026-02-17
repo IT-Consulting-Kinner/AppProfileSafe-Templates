@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Adobe Acrobat Reader DC (User)
+  Scope:       User-level (HKCU + AppData)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    Acrobat Reader DC (Continuous track, 2015+)
+  Notes:       Captures toolbar customization, stamps, digital signature
+               preferences, and trusted certificates.
+               Low first-launch conflict risk — Acrobat Reader's init
+               is non-destructive to most existing settings.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="AcrobatReader-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKCU\Software\Adobe\Acrobat Reader\DC</RegKey>
+  </Registry>
+  <Files>
+    <Folder>%APPDATA%\Adobe\Acrobat\DC</Folder>
+  </Files>
+</AppDefinition>

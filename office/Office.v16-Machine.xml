@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Microsoft Office (Machine)
+  Scope:       Machine-level (HKLM + ProgramData)
+  Context:     Run as SYSTEM or elevated Administrator.
+  Versions:    Office 2016 / 2019 / 2021 / Microsoft 365 (all use 16.0)
+  Notes:       Captures ClickToRun config, GPO policies, and shared templates.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Office.v16-Machine"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKLM\SOFTWARE\Microsoft\Office\16.0\Common\InstallRoot</RegKey>
+    <RegKey>HKLM\SOFTWARE\Microsoft\Office\ClickToRun\Configuration</RegKey>
+    <RegKey>HKLM\SOFTWARE\Policies\Microsoft\Office\16.0</RegKey>
+  </Registry>
+  <Files>
+    <Folder>%ProgramData%\Microsoft\Templates</Folder>
+  </Files>
+</AppDefinition>

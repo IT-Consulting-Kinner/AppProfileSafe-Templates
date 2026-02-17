@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Citrix Workspace App (User)
+  Scope:       User-level (HKCU + AppData)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    Citrix Workspace App 1912+ / Citrix Receiver 4.x (legacy)
+  Notes:       Captures ICA client config, store URLs, and user preferences.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="CitrixWorkspace-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKCU\Software\Citrix</RegKey>
+  </Registry>
+  <Files>
+    <Folder>%APPDATA%\ICAClient</Folder>
+    <Folder>%APPDATA%\Citrix</Folder>
+  </Files>
+</AppDefinition>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Microsoft Edge (Machine)
+  Scope:       Machine-level (HKLM + ProgramFiles)
+  Context:     Run as SYSTEM or elevated Administrator.
+  Versions:    Edge Chromium 80+
+  Notes:       Captures Intune/GPO policies and initial_preferences.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Edge-Machine"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKLM\SOFTWARE\Microsoft\Edge</RegKey>
+    <RegKey>HKLM\SOFTWARE\Policies\Microsoft\Edge</RegKey>
+  </Registry>
+  <Files>
+    <File>%ProgramFiles(x86)%\Microsoft\Edge\Application\master_preferences</File>
+    <File>%ProgramFiles(x86)%\Microsoft\Edge\Application\initial_preferences</File>
+  </Files>
+</AppDefinition>

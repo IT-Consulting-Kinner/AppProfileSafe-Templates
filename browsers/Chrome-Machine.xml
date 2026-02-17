@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Google Chrome (Machine)
+  Scope:       Machine-level (HKLM + ProgramFiles)
+  Context:     Run as SYSTEM or elevated Administrator.
+  Versions:    Chrome 80+
+  Notes:       Captures enterprise policies and initial_preferences.
+               "master_preferences" is the legacy name (pre-Chrome 91),
+               "initial_preferences" is the current name. Both are included.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Chrome-Machine"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKLM\SOFTWARE\Google\Chrome</RegKey>
+    <RegKey>HKLM\SOFTWARE\Google\Update</RegKey>
+    <RegKey>HKLM\SOFTWARE\Policies\Google\Chrome</RegKey>
+    <RegKey>HKLM\SOFTWARE\WOW6432Node\Google\Chrome</RegKey>
+    <RegKey>HKLM\SOFTWARE\WOW6432Node\Google\Update</RegKey>
+  </Registry>
+  <Files>
+    <Folder>%ProgramFiles(x86)%\Google\Policies</Folder>
+    <File>%ProgramFiles%\Google\Chrome\Application\master_preferences</File>
+    <File>%ProgramFiles%\Google\Chrome\Application\initial_preferences</File>
+  </Files>
+</AppDefinition>
