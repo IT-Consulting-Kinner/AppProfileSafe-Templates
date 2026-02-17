@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Git for Windows (User)
+  Scope:       User-level (%USERPROFILE% files only — no registry)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    Git for Windows 2.x (all current versions)
+  Notes:       Git uses file-based config at three levels:
+                 System:  %ProgramFiles%\Git\etc\gitconfig (use Machine template)
+                 Global:  %USERPROFILE%\.gitconfig (this template)
+                 Local:   .git/config per repository (not backed up here)
+               Global config contains user.name, user.email, aliases,
+               credential helpers, diff/merge tool config, etc.
+               Also captures .gitattributes (global) if configured.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Git-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <!-- Git for Windows does not store settings in the registry -->
+  </Registry>
+  <Files>
+    <!-- Global Git config (user.name, user.email, aliases, etc.) -->
+    <File>%USERPROFILE%\.gitconfig</File>
+    <!-- Global gitignore (if configured via core.excludesFile) -->
+    <File>%USERPROFILE%\.gitignore_global</File>
+    <!-- Global gitattributes (if configured) -->
+    <File>%USERPROFILE%\.gitattributes</File>
+  </Files>
+</AppDefinition>

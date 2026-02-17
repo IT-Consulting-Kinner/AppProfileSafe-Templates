@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Mozilla Thunderbird (Machine)
+  Scope:       Machine-level (HKLM + ProgramFiles)
+  Context:     Run as SYSTEM or elevated Administrator.
+  Versions:    Thunderbird 78+ (ESR and Rapid Release)
+  Notes:       Only relevant if your org deploys Thunderbird enterprise policies.
+               Same policy framework as Firefox (policies.json).
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Thunderbird-Machine"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKLM\SOFTWARE\Mozilla\Thunderbird</RegKey>
+    <RegKey>HKLM\SOFTWARE\Mozilla\Mozilla Thunderbird</RegKey>
+    <RegKey>HKLM\SOFTWARE\Policies\Mozilla\Thunderbird</RegKey>
+  </Registry>
+  <Files>
+    <File>%ProgramFiles%\Mozilla Thunderbird\distribution\policies.json</File>
+  </Files>
+</AppDefinition>

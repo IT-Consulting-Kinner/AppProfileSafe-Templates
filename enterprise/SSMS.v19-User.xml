@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: SQL Server Management Studio 19 (User)
+  Scope:       User-level (HKCU + AppData)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    SSMS 19.x
+  Notes:       Same structure as v20 with 19.0 version paths.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="SSMS.v19-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKCU\Software\Microsoft\SQL Server Management Studio\19.0_IsoShell_Config</RegKey>
+  </Registry>
+  <Files>
+    <Folder>%APPDATA%\Microsoft\SQL Server Management Studio\19.0</Folder>
+    <Folder>%LOCALAPPDATA%\Microsoft\SQL Server Management Studio\19.0</Folder>
+  </Files>
+</AppDefinition>

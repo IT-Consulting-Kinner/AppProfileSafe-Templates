@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: mRemoteNG (User)
+  Scope:       User-level (AppData only — no registry)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    mRemoteNG 1.76+ (all current versions)
+  Notes:       mRemoteNG stores connections, credentials (encrypted),
+               and UI settings in AppData. The connections file
+               (confCons.xml) contains all saved connections.
+               The file is encrypted if the user set a master password.
+               mRemoteNG does not use the Windows registry for settings.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="mRemoteNG-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <!-- mRemoteNG does not use registry -->
+  </Registry>
+  <Files>
+    <Folder>%APPDATA%\mRemoteNG</Folder>
+  </Files>
+</AppDefinition>

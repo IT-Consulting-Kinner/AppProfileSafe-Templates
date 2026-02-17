@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Remote Desktop Connection / mstsc (User)
+  Scope:       User-level (HKCU + user profile)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    Windows 10 / 11 built-in Remote Desktop Connection
+  Notes:       Captures saved RDP connection settings and server history.
+               Default.rdp contains the last-used connection settings.
+               The MRU registry keys store recent server history shown
+               in the Computer dropdown.
+               Note: Saved credentials are in Windows Credential Manager
+               and cannot be backed up via file copy.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="RemoteDesktop-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <!-- Recent server history (MRU list in connection dialog) -->
+    <RegKey>HKCU\Software\Microsoft\Terminal Server Client</RegKey>
+  </Registry>
+  <Files>
+    <!-- Default RDP connection settings -->
+    <File>%USERPROFILE%\Documents\Default.rdp</File>
+  </Files>
+</AppDefinition>

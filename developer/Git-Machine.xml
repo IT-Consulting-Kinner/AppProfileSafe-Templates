@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Git for Windows (Machine)
+  Scope:       Machine-level (ProgramFiles + ProgramData)
+  Context:     Run as SYSTEM or elevated Administrator.
+  Versions:    Git for Windows 2.x (all current versions)
+  Notes:       System-level config applies to all users on the machine.
+               ProgramData\Git\config is the recommended system-wide config
+               location for Git for Windows 2.x+.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Git-Machine"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <!-- Git does not store settings in the registry -->
+  </Registry>
+  <Files>
+    <!-- System-wide Git config (Git for Windows 2.x) -->
+    <File>%ProgramFiles%\Git\etc\gitconfig</File>
+    <!-- Alternative system config location -->
+    <File>%ProgramData%\Git\config</File>
+  </Files>
+</AppDefinition>

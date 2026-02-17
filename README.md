@@ -20,9 +20,9 @@ AppProfileSafe.CLI.exe --export --apps "Firefox-User,Outlook.v16-User" --manifes
 |--------|----------|-----------|
 | [`browsers/`](browsers/) | Firefox, Chrome, Edge | 6 |
 | [`office/`](office/) | Outlook, Office (Word/Excel/PowerPoint), Teams | 7 |
-| [`enterprise/`](enterprise/) | Citrix Workspace, SAP GUI, Acrobat Reader | 4 |
-| [`developer/`](developer/) | VS Code, PuTTY, WinSCP, FileZilla, Notepad++, KeePass, Windows Terminal | 7 |
-| [`community/`](community/) | Community-contributed templates | — |
+| [`enterprise/`](enterprise/) | Citrix Workspace, SAP GUI, Acrobat Reader, SSMS | 7 |
+| [`developer/`](developer/) | VS Code, PuTTY, WinSCP, FileZilla, Git, Notepad++, KeePass, Windows Terminal | 9 |
+| [`community/`](community/) | Thunderbird, VLC, Remote Desktop, mRemoteNG, Greenshot | 6 |
 
 ## Execution Context
 
@@ -47,6 +47,9 @@ Some applications use different registry paths across major versions:
 | `Office.v15-User.xml` | Office 2013 |
 | `Teams.v2-User.xml` | New Teams (MSIX, shipped since 2023) |
 | `Teams.v1-User.xml` | Classic Teams (Electron, legacy) |
+| `SSMS.v20-User.xml` | SQL Server Management Studio 20 |
+| `SSMS.v19-User.xml` | SQL Server Management Studio 19 |
+| `SSMS.v18-User.xml` | SQL Server Management Studio 18 |
 
 Microsoft uses registry path `16.0` for all Office versions from 2016 onward (including Microsoft 365). Only Office 2013 uses `15.0`.
 

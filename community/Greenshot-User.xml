@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Greenshot (User)
+  Scope:       User-level (AppData only — no registry)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    Greenshot 1.2+ (all current versions)
+  Notes:       Greenshot stores all user preferences (screenshot settings,
+               output paths, hotkeys, plugin config) in an INI file
+               under AppData. No registry usage.
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Greenshot-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <!-- Greenshot does not use registry for user settings -->
+  </Registry>
+  <Files>
+    <Folder>%APPDATA%\Greenshot</Folder>
+  </Files>
+</AppDefinition>

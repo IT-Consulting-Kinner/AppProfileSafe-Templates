@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: VLC Media Player (User)
+  Scope:       User-level (AppData only — no registry)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    VLC 3.x / 4.x (all current versions)
+  Notes:       VLC stores ALL settings in files, not in the registry.
+               Confirmed by VLC developer Jean-Baptiste Kempf.
+               vlcrc = main settings + keyboard shortcuts
+               vlc-qt-interface.ini = interface layout + window positions
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="VLC-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <!-- VLC does not use the Windows registry for settings -->
+  </Registry>
+  <Files>
+    <Folder>%APPDATA%\vlc</Folder>
+  </Files>
+</AppDefinition>

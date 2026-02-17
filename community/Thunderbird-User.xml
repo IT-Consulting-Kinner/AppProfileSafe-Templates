@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: Mozilla Thunderbird (User)
+  Scope:       User-level (HKCU + AppData)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    Thunderbird 78+ (ESR and Rapid Release)
+  Notes:       Profile contains emails (MBOX/Maildir), address books, calendars,
+               account config, extensions, and preferences.
+               WARNING: Profiles can be very large (multiple GB) if POP3 is used.
+               IMAP users typically have smaller local footprints.
+               MSIX (Store) version uses a different base path — see comment.
+               Structure mirrors Firefox (same Mozilla profile system).
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="Thunderbird-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKCU\Software\Mozilla\Thunderbird</RegKey>
+    <RegKey>HKCU\Software\Mozilla\Mozilla Thunderbird</RegKey>
+  </Registry>
+  <Files>
+    <!-- Profile data: emails, contacts, calendars, account settings, extensions -->
+    <Folder>%APPDATA%\Thunderbird</Folder>
+    <!-- MSIX (Microsoft Store) variant — uncomment if applicable:
+    <Folder>%LOCALAPPDATA%\Packages\MozillaThunderbird.MZLA_*\LocalCache\Roaming\Thunderbird</Folder>
+    -->
+  </Files>
+</AppDefinition>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AppProfileSafe Template: SQL Server Management Studio 20 (User)
+  Scope:       User-level (HKCU + AppData)
+  Context:     Run as logged-in user. No elevation required.
+  Versions:    SSMS 20.x (released 2024+)
+  Notes:       SSMS stores settings in both registry and AppData.
+               Registry path uses the version-specific IsoShell config.
+               Server connection history is in RegSrvr*.xml files.
+               For SSMS 18.x, use SSMS.v18-User.xml.
+               For SSMS 19.x, use SSMS.v19-User.xml.
+               SSMS 21+ may use a different architecture (no IsoShell).
+-->
+<AppDefinition xmlns="urn:appprofilesafe:app:v1"
+               EntryName="SSMS.v20-User"
+               SchemaVersion="1.0.0">
+  <Registry>
+    <RegKey>HKCU\Software\Microsoft\SQL Server Management Studio\20.0_IsoShell_Config</RegKey>
+  </Registry>
+  <Files>
+    <Folder>%APPDATA%\Microsoft\SQL Server Management Studio\20.0</Folder>
+    <Folder>%LOCALAPPDATA%\Microsoft\SQL Server Management Studio\20.0</Folder>
+  </Files>
+</AppDefinition>
